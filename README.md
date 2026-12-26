@@ -2,7 +2,7 @@
 
 # Google Maps for MicroG-RE
 
-Patch Google Maps with [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop) and use it with [MicroG-RE 7.3.0](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.3.0). This is the only supported provider.
+Patch Google Maps with [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop) and use it with [MicroG-RE 8.0.0](https://github.com/MorpheApp/MicroG-RE/releases/tag/8.0.0). This is the only supported provider.
 
 > **BYD head units:** Use [Google Maps Automotive for MicroG-RE](https://github.com/fangkampanat/google-maps-automotive-patches) (Maps Car). This repository only gets fixes for new Maps versions.
 
@@ -17,7 +17,7 @@ Eligible versions: Any version.
 | --- | --- |
 | BYD navigation audio routing | Routes navigation prompts to the BYD-specific audio stream when supported, retaining the original fallback. Not needed on phones. |
 | Device certification fix | Skips the uncertified-device screen that closes Maps on devices Google does not certify. |
-| Google Maps for MicroG-RE | Connects supported Google Maps builds to MicroG-RE 7.3.0 and avoids a crash when a location-settings dialog cannot open. |
+| Google Maps for MicroG-RE | Connects supported Google Maps builds to MicroG-RE 8.0.0 and avoids a crash when a location-settings dialog cannot open. |
 | Navigation speech and TTS startup | Prefers synthesized navigation speech, keeping the existing audio fallback, and starts Google TTS when Maps opens. |
 | Picture-in-picture setting | Adds a Picture-in-picture On/Off setting to Maps Settings. Turn it off so navigation does not open a small window when you leave Maps; it starts on, as in Maps. Hooks inspected on Maps 26.41 and 26.42. |
 
@@ -33,12 +33,12 @@ The patch accepts any Maps version and stops if a required hook is missing. Only
 
 ## Tested devices
 
-Bundle `1.5.0` with the default patches passed sign-in, online maps, location, routing, and voice guidance on an Android 16 phone with Maps `26.43.05.1002020710`, patched in Morphe Desktop `1.20.0`, with MicroG-RE `7.3.0`.
+Bundle `1.6.0` with the default patches passed sign-in, online maps, location, routing, and voice guidance on an Android 16 phone with Maps `26.50.01.1037654286`, patched in Morphe Desktop `2.8.0`, with MicroG-RE `8.0.0`.
 
 ## Install MicroG-RE
 
-1. Download `microg-7.3.0-icon-arm64-v8a.apk` from [MicroG-RE 7.3.0](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.3.0).
-2. If Android refuses to install MicroG-RE because another provider uses a different signing key, uninstall that provider first. **Keep official Google Play services installed.**
+1. Download `microg-8.0.0-icon-arm64-v8a.apk` from [MicroG-RE 8.0.0](https://github.com/MorpheApp/MicroG-RE/releases/tag/8.0.0).
+2. If Android refuses to install MicroG-RE because another provider uses a different signing key, uninstall that provider first.
 3. Install MicroG-RE, grant the requested permissions, allow background activity and sign in.
 
 ## Add the patch source
