@@ -7,10 +7,10 @@ patches {
     about {
         name = "Maps Patches"
         description = "Google Maps patch for MicroG-RE 8.0.0, applied with Morphe Desktop"
-        source = "https://github.com/fangkampanat/gmaps-patches"
+        source = "https://github.com/sheepymeh/gmaps-patches"
         author = "fangkampanat"
-        contact = "https://github.com/fangkampanat/gmaps-patches/issues"
-        website = "https://github.com/fangkampanat/gmaps-patches"
+        contact = "https://github.com/sheepymeh/gmaps-patches/issues"
+        website = "https://github.com/sheepymeh/gmaps-patches"
         license = "GNU General Public License v3.0, with additional GPL section 7 requirements"
     }
 }
