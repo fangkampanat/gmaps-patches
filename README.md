@@ -9,7 +9,7 @@ Patch Google Maps with [Morphe Desktop](https://github.com/MorpheApp/morphe-desk
 ## Patches list
 
 <!-- PATCHES_START -->
-[v1.5.0](https://github.com/fangkampanat/gmaps-patches/releases/tag/v1.5.0) · 5 patches
+[v1.6.0](https://github.com/fangkampanat/gmaps-patches/releases/tag/v1.6.0) · 5 patches
 
 Eligible versions: Any version.
 
