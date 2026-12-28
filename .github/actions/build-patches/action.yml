@@ -1,0 +1,16 @@
+name: Build patch bundle
+description: Set up Java and Gradle, then build the Morphe patch bundle
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: 21
+
+    - uses: gradle/actions/setup-gradle@v6
+
+    - name: Build patch bundle
+      shell: bash
+      run: ./gradlew --no-daemon --console=plain :patches:generatePatchesList

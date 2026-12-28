@@ -1,0 +1,90 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  packages: read
+
+jobs:
+  release:
+    if: startsWith(github.event.head_commit.message, '[release ')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: release
+      cancel-in-progress: true
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read release version
+        id: version
+        env:
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          title="${COMMIT_MESSAGE%%$'\n'*}"
+          if [[ ! "$title" =~ ^\[release\ ([0-9]+\.[0-9]+\.[0-9]+)\] ]]; then
+            echo 'Expected first line: [release x.x.x]' >&2
+            exit 1
+          fi
+          version="${BASH_REMATCH[1]}"
+          if git ls-remote --tags origin "refs/tags/v${version}" | grep -q .; then
+            echo "Tag v${version} already exists" >&2
+            exit 1
+          fi
+
+          project_version="$(sed -n 's/^version = //p' gradle.properties | tr -d '\r')"
+          bundle_version="$(jq -r '.version // empty' patches-bundle.json)"
+          expected_url="https://github.com/${GITHUB_REPOSITORY}/releases/download/v${version}/patches-${version}.mpp"
+          bundle_url="$(jq -r '.download_url // empty' patches-bundle.json)"
+          if [[ "$project_version" != "$version" ]]; then
+            echo "gradle.properties has version ${project_version:-<missing>}, expected ${version}" >&2
+            exit 1
+          fi
+          if [[ "$bundle_version" != "$version" ]]; then
+            echo "patches-bundle.json has version ${bundle_version:-<missing>}, expected ${version}" >&2
+            exit 1
+          fi
+          if [[ "$bundle_url" != "$expected_url" ]]; then
+            echo "patches-bundle.json download_url must be ${expected_url}" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: ./.github/actions/build-patches
+
+      - name: Check generated patch metadata
+        run: |
+          python3 .github/scripts/generate_patches_readme.py "$GITHUB_REPOSITORY" main
+          if ! git diff --quiet -- patches-list.json README.md; then
+            echo 'Generated patch metadata is stale. Run :patches:generatePatchesList, regenerate the README patch list, and commit both files before releasing.' >&2
+            git --no-pager diff -- patches-list.json README.md || true
+            exit 1
+          fi
+
+      - name: Name release bundle
+        run: |
+          mkdir -p dist
+          cp "patches/build/libs/patches-${{ steps.version.outputs.version }}.mpp" "dist/patches-${{ steps.version.outputs.version }}.mpp"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gmaps-patches-release
+          path: dist/*.mpp
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          tail -n +2 <<< "$COMMIT_MESSAGE" | grep -viE '^(co-authored-by|claude-session|signed-off-by):' > "$RUNNER_TEMP/notes.md" || true
+          gh release create "v${{ steps.version.outputs.version }}" dist/*.mpp \
+            --target "$GITHUB_SHA" \
+            --title "v${{ steps.version.outputs.version }}" \
+            --generate-notes \
+            --notes-file "$RUNNER_TEMP/notes.md"

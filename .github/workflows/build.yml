@@ -1,0 +1,28 @@
+name: Build patch bundle
+
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  build:
+    if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, '[release ') }}
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/build-patches
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gmaps-patches-bundle
+          path: patches/build/libs/patches-*.mpp
+          if-no-files-found: error
+          retention-days: 7
