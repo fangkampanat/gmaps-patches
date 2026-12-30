@@ -281,7 +281,7 @@ public class GmsCoreSupportPatch {
     }
 
     private static String getGmsCoreDownload() {
-        return "https://github.com/MorpheApp/MicroG-RE/releases/tag/8.0.0";
+        return "https://github.com/MorpheApp/MicroG-RE/releases/tag/8.0.1";
     }
 
     private static String getGmsCoreVendorGroupId() {
